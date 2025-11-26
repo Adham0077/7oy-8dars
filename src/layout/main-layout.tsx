@@ -5,7 +5,7 @@ import Cookies from "js-cookie";
 
 export const MainLayout = () => {
   const token = Cookies.get("token");
-  const role = Cookies.get("role");
+  const role = Cookies.get("role") == "super_admin" ? "admin" : "teacher";
 
   if (!token || !role) {
     return <Navigate replace to={"/"} />;

@@ -41,20 +41,23 @@ export const Login = () => {
     defaultValues: {
       username: "Admin1",
       password: "Admin123!",
-      role: "Admin",
+      role: "ADMIN",
     },
   });
 
   const onSubmit = (data: z.infer<typeof formSchema>) => {
     mutate(data, {
       onSuccess: (res) => {
+        let role = res.data.user.role.toLowerCase();
+
         Cookie.set("token", res.data.token);
-        Cookie.set("role", res.data.user.role.toLowerCase());
+        Cookie.set("role", role);
         toast.success(res.message.uz, {
           position: "bottom-right",
         });
 
-        navigate(`/app/${res.data.user.role.toLowerCase()}`);
+        let too = role === "super_admin" ? "/app/admin" : `/app/${role}`
+        navigate(too);
       },
       onError: (error) => {
         console.log(error);
@@ -86,8 +89,8 @@ export const Login = () => {
                         <SelectValue placeholder="Role" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="Admin">Admin</SelectItem>
-                        <SelectItem value="Teacher">Teacher</SelectItem>
+                        <SelectItem value="ADMIN">ADMIN</SelectItem>
+                        <SelectItem value="TEACHER">TEACHER</SelectItem>
                       </SelectContent>
                     </Select>
                   </FormControl>

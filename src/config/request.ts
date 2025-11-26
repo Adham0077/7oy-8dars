@@ -3,7 +3,7 @@ import axios from "axios";
 import Cookies from "js-cookie";
 
 const request = axios.create({
-  baseURL: "https://9mbn3t91-3000.euw.devtunnels.ms/api/v1",
+  baseURL: "http://localhost:2025/api/v1",
 });
 
 request.interceptors.request.use((config) => {
@@ -27,7 +27,7 @@ request.interceptors.response.use(
       originalRequest._retry = true;
       try {
         const response = await axios.post<LoginResponse>(
-          "https://9mbn3t91-3000.euw.devtunnels.ms/api/v1/admin/refresh"
+          "http://localhost:2025/api/v1/admin/refresh"
         );
 
         const newAccessToken = response.data.data.token;
